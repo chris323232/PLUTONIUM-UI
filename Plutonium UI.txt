@@ -971,7 +971,7 @@ local function arrowIndicator(parent, anchorX, offsetX)
             AnchorPoint = Vector2.new(0.5, 0.5),
             Position = UDim2.fromScale(0.5, 0.5),
             Size = UDim2.fromOffset(18, 18),
-            Text = "�",
+            Text = " ",
             TextSize = 22,
             TextXAlignment = Enum.TextXAlignment.Center,
             TextColor3 = Theme.Muted,
@@ -3892,12 +3892,12 @@ function Tab:OrderList(opts)
         local buttons = {}
         if arrows then
             local up, down
-            up, entry.UpIcon = iconButton(row, "chevron-up", "�", -90, {
+            up, entry.UpIcon = iconButton(row, "chevron-up", " ", -90, {
                 AnchorPoint = Vector2.new(1, 0),
                 Position = UDim2.new(1, -(ARROW + 6), 0, 0),
                 Size = UDim2.new(0, ARROW, 1, 0),
             })
-            down, entry.DownIcon = iconButton(row, "chevron-down", "�", 90, {
+            down, entry.DownIcon = iconButton(row, "chevron-down", " ", 90, {
                 AnchorPoint = Vector2.new(1, 0),
                 Position = UDim2.new(1, -4, 0, 0),
                 Size = UDim2.new(0, ARROW, 1, 0),
@@ -8626,7 +8626,7 @@ function Tab:Groupbox(opts, icon)
         local slotLabel = label({
             Size = UDim2.new(1, -24, 0, 40),
             Position = UDim2.fromOffset(12, 0),
-            Text = Library._rich(group.Name) .. '<font transparency="0.4">  �  popped out, click to dock</font>',
+            Text = Library._rich(group.Name) .. '<font transparency="0.4">     popped out, click to dock</font>',
             TextSize = 12,
             FontFace = Fonts.Regular,
             TextColor3 = Theme.Muted,
@@ -12137,7 +12137,7 @@ function Window:_searchResults(query)
             local path = tab.Name
             if sub then
                 consider(sub.Name, { Kind = "Page", Tab = tab, Sub = sub, Path = tab.Name })
-                path = tab.Name .. "  �  " .. sub.Name
+                path = tab.Name .. "     " .. sub.Name
             end
             if not page._noSearch then
                 for _, element in ipairs(page._items or {}) do
@@ -12148,7 +12148,7 @@ function Window:_searchResults(query)
                 for _, group in ipairs(page._groupboxes or {}) do
                     if group._userVisible ~= false then
                         consider(group.Name, { Kind = "Groupbox", Tab = tab, Sub = sub, Target = group, Path = path })
-                        local groupPath = path .. "  �  " .. group.Name
+                        local groupPath = path .. "     " .. group.Name
                         for _, element in ipairs(group._items) do
                             if shown(element) then
                                 consider(element._searchName, { Kind = element._type, Tab = tab, Sub = sub, Target = element, Group = group, Path = groupPath })
@@ -12902,7 +12902,7 @@ function Window:_buildProfile(sidebar)
     local gameLabel = label({
         Position = UDim2.new(0, 48, 0.5, 1),
         Size = UDim2.new(1, -74, 0, 13),
-        Text = "�",
+        Text = " ",
         TextSize = 11,
         FontFace = Fonts.Regular,
         TextColor3 = Theme.Muted,
@@ -13248,7 +13248,7 @@ function Window:_homeGraph(parent, order, icon, title, ceiling)
     local value = label({
         Position = UDim2.fromOffset(0, 16),
         Size = UDim2.new(1, 0, 0, 28),
-        Text = "�",
+        Text = " ",
         TextSize = 24,
         FontFace = Fonts.Bold,
         RichText = true,
@@ -13313,7 +13313,7 @@ function Window:_homeFigure(parent, order, title)
     })
     local value = label({
         Size = UDim2.new(1, -8, 0, 20),
-        Text = "�",
+        Text = " ",
         TextSize = 15,
         FontFace = Fonts.Bold,
         RichText = true,
@@ -13450,7 +13450,7 @@ function Window:_homeGame(parent, order)
 
     label({
         Size = UDim2.new(1, 0, 0, 26),
-        Text = "Job " .. shortId(game.JobId) .. "  �  Place " .. tostring(game.PlaceId),
+        Text = "Job " .. shortId(game.JobId) .. "     Place " .. tostring(game.PlaceId),
         TextSize = 11,
         FontFace = Fonts.Regular,
         TextColor3 = Theme.Muted,
@@ -13462,7 +13462,7 @@ function Window:_homeGame(parent, order)
     -- The detail line keeps the player count live.
     return function()
         local count = #Players:GetPlayers() .. "/" .. Players.MaxPlayers .. " players"
-        detail.Text = owner and ("by " .. owner .. "  �  " .. count) or count
+        detail.Text = owner and ("by " .. owner .. "     " .. count) or count
     end
 end
 
@@ -13763,7 +13763,7 @@ function Window:_featureGroups()
                     for _, box in ipairs(page._groupboxes or {}) do
                         if box._userVisible ~= false and not box._manager then
                             for _, element in ipairs(box._items) do
-                                addElement(element, box, sub and (sub.Name .. "  �  " .. box.Name) or box.Name)
+                                addElement(element, box, sub and (sub.Name .. "     " .. box.Name) or box.Name)
                             end
                         end
                     end
@@ -13912,7 +13912,7 @@ function Window:ShowFeatures()
     applyIcon(closeIcon, "x")
     if closeIcon.Image == "" then
         closeIcon:Destroy()
-        label({ Size = UDim2.fromScale(1, 1), Text = "�", TextSize = 20, TextColor3 = Theme.Muted, TextXAlignment = Enum.TextXAlignment.Center, Parent = closeButton })
+        label({ Size = UDim2.fromScale(1, 1), Text = " ", TextSize = 20, TextColor3 = Theme.Muted, TextXAlignment = Enum.TextXAlignment.Center, Parent = closeButton })
     end
     closeButton.MouseEnter:Connect(function()
         tween(closeButton, { BackgroundTransparency = 0.5 }, 0.12)
@@ -14284,7 +14284,7 @@ function Window:_homeStats(list, opts, order, tab)
     end
     if values.Execs then
         local executions = bumpExecutions(opts.StatsFolder or self.ConfigFolder)
-        values.Execs.Text = executions and tostring(executions) or "�"
+        values.Execs.Text = executions and tostring(executions) or " "
     end
     if values.Friends then
         local friends = {}
@@ -14362,7 +14362,7 @@ function Window:_homeStats(list, opts, order, tab)
             local ok, memory = pcall(function()
                 return StatsService:GetTotalMemoryUsageMb()
             end)
-            values.Memory.Text = ok and string.format("%d MB", memory) or "�"
+            values.Memory.Text = ok and string.format("%d MB", memory) or " "
             tint(values.Memory, ok and Library._healthColor(memory, 1500, 3000, true) or Theme.Text)
         end
     end, function()
@@ -14436,7 +14436,7 @@ local function homePage(sub, page)
             end
             local body = entry.Content or entry.Body
             if type(entry.Changes) == "table" then
-                body = "� " .. table.concat(entry.Changes, "\n� ")
+                body = "  " .. table.concat(entry.Changes, "\n  ")
             end
             if body then
                 label({
@@ -15612,7 +15612,7 @@ function Window:CloudConfigs(opts)
         if record.Count then
             table.insert(meta, record.Count .. (record.Count == 1 and " setting" or " settings"))
         end
-        card.Meta.Text = table.concat(meta, "  �  ")
+        card.Meta.Text = table.concat(meta, "     ")
         card.Desc.Text = record.Description ~= "" and highlight(record.Description) or "No description"
         card.Desc.TextTransparency = record.Description ~= "" and 0.2 or 0.55
         card.Likes.Text = compact(record.Likes)
@@ -16310,8 +16310,8 @@ function Window:CloudConfigs(opts)
         if otherScript(record) then
             table.insert(meta, "made for " .. record.Folder)
         end
-        detail.Meta.Text = table.concat(meta, "  �  ")
-        detail.Stats.Text = ("%s like%s  �  %s install%s"):format(
+        detail.Meta.Text = table.concat(meta, "     ")
+        detail.Stats.Text = ("%s like%s     %s install%s"):format(
             compact(record.Likes), record.Likes == 1 and "" or "s",
             compact(record.Installs), record.Installs == 1 and "" or "s")
         if detail.BuiltFor ~= record or detail.BuiltMine ~= record.Mine then
@@ -16370,7 +16370,7 @@ function Window:CloudConfigs(opts)
         local state = installState(record)
         detail.InstallLabel.Text = state == "Update" and "Update" or (state == "Installed" and "Reinstall" or "Install")
         if detail.LikeLabel then
-            detail.LikeLabel.Text = (record.Liked and "Liked" or "Like") .. "  �  " .. compact(record.Likes)
+            detail.LikeLabel.Text = (record.Liked and "Liked" or "Like") .. "     " .. compact(record.Likes)
         end
         detail.FavoriteLabel.Text = favorites[record.Id] and "Favorited" or "Favorite"
     end
@@ -17316,7 +17316,7 @@ function Window:_overflowHint(host, scroller, items, vertical, fadeColor)
             arrow:Destroy()
             arrow = label({
                 Size = UDim2.fromOffset(10, 20),
-                Text = "�",
+                Text = " ",
                 TextSize = 16,
                 TextColor3 = Theme.Accent,
                 TextTransparency = 1,
@@ -19195,7 +19195,7 @@ function Window:_buildMiniBar()
             shownNames[index] = Library._rich(names[index])
         end
         local extra = #names - #shownNames
-        runningNames.Text = '<font color="#8A8A93">Running </font>' .. table.concat(shownNames, '<font color="#8A8A93"> � </font>')
+        runningNames.Text = '<font color="#8A8A93">Running </font>' .. table.concat(shownNames, '<font color="#8A8A93">   </font>')
             .. (extra > 0 and string.format('<font color="#8A8A93">  +%d</font>', extra) or "")
         runningNames.Visible = #names > 0
         pinnedLead = nil
@@ -19628,7 +19628,7 @@ function Window:Notify(opts)
         Position = UDim2.new(1, 6, 0, -5),
         Size = UDim2.fromOffset(24, 24),
         BackgroundTransparency = 1,
-        Text = "�",
+        Text = " ",
         TextColor3 = Theme.Muted,
         TextSize = 22,
         FontFace = Fonts.Bold,
@@ -19987,6 +19987,8 @@ function Nexus:CreateWindow(options)
         ["Third Person"] = "users",
         ["No Recoil"] = "target",
         ["Ragebot"] = "crosshair",
+        ["Manipulation"] = "crosshair",
+        ["Manipulation"] = "crosshair",
         ["Movement"] = "zap",
         ["Triggerbot"] = "zap",
         ["Silent Aim"] = "bomb",
