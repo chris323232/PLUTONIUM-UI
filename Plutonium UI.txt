@@ -19922,7 +19922,7 @@ local AirflowLib = LoadAirflow()
 local Assets = (AirflowLib and AirflowLib.Assets) or {}
 _G.PlutoniumAssets = Assets
 
-local Nexus = {}
+local Nexus = setmetatable({ Airflow = AirflowLib }, { __index = AirflowLib })
 
 function Nexus:CreateWindow(options)
     options = options or {}
@@ -19947,7 +19947,7 @@ function Nexus:CreateWindow(options)
         ToggleButton = { Platform = "Mobile", Icon = "layout-grid" },
         Home = {
             Discord = "discord.gg/DyhepySMuY",
-            Stats = { "Players", "Session", "FPS", "Ping" },
+            Stats = { "Players", "Execs", "Session", "FPS", "Ping" },
         },
     })
     
