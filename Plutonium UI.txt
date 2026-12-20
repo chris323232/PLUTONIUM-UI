@@ -18615,7 +18615,7 @@ function Window:_buildMiniBar()
     end)
     local function refreshSession()
         sessionLabel.Text = formatDuration(os.clock() - sessionStart)
-        idleLabel.Text = sessionLabel.Text
+        idleLabel.Text = sessionLabel.Text .. " • " .. fps .. " FPS"
         tween(idleDot, { BackgroundColor3 = Library._healthColor(fps, 50, 30) }, 0.4)
         local unit = '<font size="12" color="#8A8A93"> %s</font>'
         fpsValue.Text = fps .. string.format(unit, "fps")
@@ -19934,18 +19934,24 @@ function Nexus:CreateWindow(options)
         keyName = keybind
     end
     
+    local tierLabel = options.Tier
+    if not tierLabel then
+        local hasPaid = (_G.PlutoniumHasAccess == true or _G.PlutoniumHasPremium == true or (type(_G.PlutoniumKey) == "string" and _G.PlutoniumKey ~= ""))
+        tierLabel = hasPaid and "PAID" or "FREE"
+    end
     local window = AirflowLib:CreateWindow({
-        Name = "PLUTONIUM",
-        Title = "PLUTONIUM",
-        LoadingTitle = "PLUTONIUM",
-        LoadingSubtitle = "Operation One V2.0",
+        Name = options.Title or "PLUTONIUM",
+        Title = options.Title or "PLUTONIUM",
+        LoadingTitle = options.Title or "PLUTONIUM",
+        LoadingSubtitle = options.Subtitle or options.LoadingSubtitle or "Operation One V2.0",
         ToggleUIKeybind = keyName,
         Theme = "Plutonium",
         DefaultTheme = "Plutonium",
         Weather = "Matrix",
-        ConfigurationSaving = { Enabled = true, FolderName = "Plutonium_OperationOne/Configs" },
+        ConfigurationSaving = { Enabled = true, FolderName = options.FolderName or "Plutonium_OperationOne/Configs" },
         ToggleButton = { Platform = "Mobile", Icon = "layout-grid" },
         Home = {
+            Tier = tierLabel,
             Discord = "discord.gg/DyhepySMuY",
             Stats = { "Players", "Execs", "Session", "FPS", "Ping" },
         },
