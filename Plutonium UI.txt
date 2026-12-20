@@ -1,5 +1,5 @@
 -- ==============================================================================
--- PLUTONIUM | Operation One Tactical Suite
+-- PLUTONIUM | Operation One Tactical Suite V2.0
 -- Discord: https://discord.gg/DyhepySMuY
 -- UI Framework: Airflow UI (CYBRION Architecture & Engine Re-engineered for PLUTONIUM)
 -- ==============================================================================
@@ -21,7 +21,7 @@ function PlutoniumBanner.Show()
     print(table.concat({
         "",
         art,
-        "   PLUTONIUM // OPERATION ONE [V1.0]",
+        "   PLUTONIUM // OPERATION ONE [V2.0]",
         "   Discord: https://discord.gg/DyhepySMuY",
         "   Executor: " .. executor .. "   //   Player: " .. (game:GetService("Players").LocalPlayer and game:GetService("Players").LocalPlayer.Name or "Unknown"),
         ""
@@ -1591,6 +1591,13 @@ end
 function Tab:Toggle(opts)
     local button, buttonStroke
     opts, button, buttonStroke = beginElement(self, opts, { Title = "Name", Description = "Desc", CurrentValue = "Default", Value = "Default" }, "TextButton", 56, "Toggle")
+    if opts.TextColor then
+        for _, ch in ipairs(button:GetChildren()) do
+            if ch:IsA("TextLabel") and ch.Text == (opts.Name or "") then
+                ch.TextColor3 = opts.TextColor
+            end
+        end
+    end
 
     local pill = create("Frame", {
         AnchorPoint = Vector2.new(1, 0.5),
@@ -19931,7 +19938,7 @@ function Nexus:CreateWindow(options)
         Name = "PLUTONIUM",
         Title = "PLUTONIUM",
         LoadingTitle = "PLUTONIUM",
-        LoadingSubtitle = "Operation One",
+        LoadingSubtitle = "Operation One V2.0",
         ToggleUIKeybind = keyName,
         Theme = "Plutonium",
         DefaultTheme = "Plutonium",
@@ -19988,12 +19995,15 @@ function Nexus:CreateWindow(options)
         ["No Recoil"] = "target",
         ["Ragebot"] = "crosshair",
         ["Manipulation"] = "crosshair",
+        ["Hit Scan"] = "target",
         ["Manipulation"] = "crosshair",
+        ["Hit Scan"] = "target",
         ["Movement"] = "zap",
         ["Triggerbot"] = "zap",
         ["Silent Aim"] = "bomb",
         ["Anti-Aim / Spinbot"] = "shield",
         ["Aimbot"] = "crosshair",
+        ["Aim Assist"] = "target",
         ["Aim Part (Body Lock)"] = "target",
         ["Lobby Check"] = "users",
         ["Breakable Transparency"] = "eye-off",
@@ -20076,6 +20086,7 @@ function Nexus:CreateWindow(options)
                 Default = opt.Default == true,
                 CurrentValue = opt.Default == true,
                 Tooltip = opt.Tooltip or opt.Desc,
+                TextColor = opt.TextColor,
                 Callback = opt.Callback or function() end,
             })
             return toggleHandle
