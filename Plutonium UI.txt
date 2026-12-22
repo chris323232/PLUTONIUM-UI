@@ -18356,7 +18356,7 @@ function Window:_buildMiniBar()
     local idleLabel = label({
         Size = UDim2.fromOffset(0, 18),
         AutomaticSize = Enum.AutomaticSize.X,
-        Text = "0s",
+        Text = "60 FPS",
         TextSize = 12,
         FontFace = Fonts.Bold,
         TextColor3 = Color3.fromRGB(220, 220, 224),
@@ -18433,7 +18433,7 @@ function Window:_buildMiniBar()
         AnchorPoint = Vector2.new(1, 0),
         Position = UDim2.new(1, 0, 0, 3),
         Size = UDim2.fromOffset(90, 24),
-        Text = "0s",
+        Text = "60 FPS",
         TextSize = 20,
         FontFace = Fonts.Bold,
         TextColor3 = Color3.fromRGB(244, 244, 246),
@@ -18615,7 +18615,7 @@ function Window:_buildMiniBar()
     end)
     local function refreshSession()
         sessionLabel.Text = formatDuration(os.clock() - sessionStart)
-        idleLabel.Text = sessionLabel.Text .. " • " .. fps .. " FPS"
+        idleLabel.Text = fps .. " FPS"
         tween(idleDot, { BackgroundColor3 = Library._healthColor(fps, 50, 30) }, 0.4)
         local unit = '<font size="12" color="#8A8A93"> %s</font>'
         fpsValue.Text = fps .. string.format(unit, "fps")
